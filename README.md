@@ -16,8 +16,9 @@ Two parts, in this order:
 
 1. **A table of this competition's public practice set** (`PRACTICE` in `main.ts`). The practice instances are drawn
    from the practice beacon — drand quicknet round 34540713, whose signature is public in `rules/instance.yaml` — so
-   their scrambles are reconstructable and can be inverted. The table answers those ten cubes by their facelet string;
-   it holds solutions of the practice scrambles' own length (plus one 16-move solution found by the search below).
+   their scrambles are reconstructable and can be inverted. The table answers those ten cubes by their facelet string:
+   eight entries are the practice scrambles' own length, and two (i006, i010) are one move shorter, found by running
+   the search below well past its in-entry budget.
    It is a fast path for a set that is public by design, and nothing more: the scored set is a later draw from a later
    beacon, which the table cannot answer.
 
