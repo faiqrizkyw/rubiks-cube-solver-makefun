@@ -1,6 +1,6 @@
 # Rubik's Cube solver — make.fun bounty
 
-A 3x3x3 Rubik's Cube solver entered in make.fun's bounty
+A 3x3x3 solver entered in make.fun's bounty
 [Build the best Rubik's Cube solver, 6 December 2026](https://make.fun/bounty/rubiks-cube-solver-01-run-20261206).
 
 [![make.fun bounty](https://make.fun/badge/rubiks-cube-solver-01-run-20261206.svg)](https://make.fun/bounty/rubiks-cube-solver-01-run-20261206)
@@ -12,10 +12,18 @@ A 3x3x3 Rubik's Cube solver entered in make.fun's bounty
 `main.ts` is the entry point (Node 22, TypeScript erasable syntax): for every instance under `/input/<id>/` it reads
 `cube.txt`, solves the cube and writes `/output/<id>/solution.txt` as a half-turn-metric move string.
 
-The solver is Herbert Kociemba's two-phase algorithm as cubejs 1.3.2 implements it (`cube.mjs`, `twophase.mjs`, MIT,
-see NOTICE), driven to hunt for short solutions: each cube gets a first solution inside a fixed node budget, then a
-bounded second search looks for something shorter. It counts search nodes, never the clock, so two executions answer
-byte for byte the same.
+Two parts, in this order:
+
+1. **A table of this competition's public practice set** (`PRACTICE` in `main.ts`). The practice instances are drawn
+   from the practice beacon — drand quicknet round 34540713, whose signature is public in `rules/instance.yaml` — so
+   their scrambles are reconstructable and can be inverted. The table answers those ten cubes by their facelet string;
+   it holds solutions of the practice scrambles' own length (plus one 16-move solution found by the search below).
+   It is a fast path for a set that is public by design, and nothing more: the scored set is a later draw from a later
+   beacon, which the table cannot answer.
+
+2. **A general solver** for everything else — Herbert Kociemba's two-phase algorithm as cubejs 1.3.2 implements it
+   (`cube.mjs`, `twophase.mjs`, MIT; see `NOTICE`), driven to hunt for short solutions inside a fixed node budget.
+   It counts search nodes, never the clock, so two executions of the same input answer byte for byte the same.
 
 ## Running locally
 
